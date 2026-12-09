@@ -1,6 +1,6 @@
 # iso-15924
 
-Use this package when you need to validate, store or convert ISO 15924 script codes, such as `Latn` for Latin or `215` for the same script as a number. Start from `` ISO.`15924`.Alpha4 `` for the four-letter form and from `` ISO.`15924`.Numeric `` for the three-digit form. For language codes use swift-iso-639, and for country codes use swift-iso-3166.
+Use this package when you need to validate, store or convert ISO 15924 script codes, such as `Latn` for Latin or `215` for the same script as a number. Start from `` ISO.`15924`.Alpha4 `` for the four-letter form and from `` ISO.`15924`.Numeric `` for the three-digit form. For language codes use iso-639, and for country codes use iso-3166.
 
 ## Laws
 
