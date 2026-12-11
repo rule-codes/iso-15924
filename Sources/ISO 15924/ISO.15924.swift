@@ -2,5 +2,5 @@ public import ISO
 import Standard_Library_Extensions
 
 extension ISO {
-    public enum `15924` {}
+    @frozen public enum `15924` {}
 }

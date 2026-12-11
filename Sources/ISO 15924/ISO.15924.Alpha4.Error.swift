@@ -1,5 +1,5 @@
 extension ISO.`15924`.Alpha4 {
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case invalidCodeLength(Int)
 
