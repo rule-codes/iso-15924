@@ -8,7 +8,7 @@
         func `Alpha4 init`() {
             let numeric = ISO.`15924`.Numeric.allCases[0]
             Self.record("ISO.`15924`.Alpha4.init(_:)", expected: 0) {
-                Benchmark.consume(try? ISO.`15924`.Alpha4("latn"))
+                do { Benchmark.consume(try ISO.`15924`.Alpha4("latn")) } catch {}
                 Benchmark.consume(ISO.`15924`.Alpha4(numeric))
             }
         }
@@ -17,7 +17,7 @@
         func `Numeric init`() {
             let alpha4 = ISO.`15924`.Alpha4.allCases[0]
             Self.record("ISO.`15924`.Numeric.init(_:)", expected: 0) {
-                Benchmark.consume(try? ISO.`15924`.Numeric("215"))
+                do { Benchmark.consume(try ISO.`15924`.Numeric("215")) } catch {}
                 Benchmark.consume(ISO.`15924`.Numeric(alpha4))
             }
         }
@@ -26,7 +26,7 @@
         func `Alpha4 init from decoder`() {
             let decoder = Single.Decoder(value: "Latn")
             Self.record("ISO.`15924`.Alpha4.init(from:)", expected: 0) {
-                Benchmark.consume(try? ISO.`15924`.Alpha4(from: decoder))
+                do { Benchmark.consume(try ISO.`15924`.Alpha4(from: decoder)) } catch {}
             }
         }
 
@@ -34,7 +34,7 @@
         func `Numeric init from decoder`() {
             let decoder = Single.Decoder(value: "215")
             Self.record("ISO.`15924`.Numeric.init(from:)", expected: 0) {
-                Benchmark.consume(try? ISO.`15924`.Numeric(from: decoder))
+                do { Benchmark.consume(try ISO.`15924`.Numeric(from: decoder)) } catch {}
             }
         }
 
@@ -43,7 +43,10 @@
             let alpha4 = ISO.`15924`.Alpha4.allCases[0]
             let encoder = Single.Encoder()
             Self.record("ISO.`15924`.Alpha4.encode(to:)", expected: 0) {
-                Benchmark.consume((try? alpha4.encode(to: encoder)) != nil)
+                do {
+                    try alpha4.encode(to: encoder)
+                    Benchmark.consume(true)
+                } catch {}
             }
         }
 
@@ -52,7 +55,10 @@
             let numeric = ISO.`15924`.Numeric.allCases[0]
             let encoder = Single.Encoder()
             Self.record("ISO.`15924`.Numeric.encode(to:)", expected: 0) {
-                Benchmark.consume((try? numeric.encode(to: encoder)) != nil)
+                do {
+                    try numeric.encode(to: encoder)
+                    Benchmark.consume(true)
+                } catch {}
             }
         }
     }
