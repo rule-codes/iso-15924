@@ -7,8 +7,10 @@
         @Test
         func `Alpha4 init`() {
             let numeric = ISO.`15924`.Numeric.allCases[0]
-            Self.record("ISO.`15924`.Alpha4.init(_:)", expected: 0) {
+            Self.record("ISO.`15924`.Alpha4.init(_: some StringProtocol)", expected: 0) {
                 do { Benchmark.consume(try ISO.`15924`.Alpha4("latn")) } catch {}
+            }
+            Self.record("ISO.`15924`.Alpha4.init(_: ISO.`15924`.Numeric)", expected: 0) {
                 Benchmark.consume(ISO.`15924`.Alpha4(numeric))
             }
         }
@@ -16,8 +18,10 @@
         @Test
         func `Numeric init`() {
             let alpha4 = ISO.`15924`.Alpha4.allCases[0]
-            Self.record("ISO.`15924`.Numeric.init(_:)", expected: 0) {
+            Self.record("ISO.`15924`.Numeric.init(_: some StringProtocol)", expected: 0) {
                 do { Benchmark.consume(try ISO.`15924`.Numeric("215")) } catch {}
+            }
+            Self.record("ISO.`15924`.Numeric.init(_: ISO.`15924`.Alpha4)", expected: 0) {
                 Benchmark.consume(ISO.`15924`.Numeric(alpha4))
             }
         }
