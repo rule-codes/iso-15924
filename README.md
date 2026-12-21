@@ -1,13 +1,35 @@
 # iso-15924
 
-Use this package when you need to validate, store or convert ISO 15924 script codes, such as `Latn` for Latin or `215` for the same script as a number. Start from `` ISO.`15924`.Alpha4 `` for the four-letter form and from `` ISO.`15924`.Numeric `` for the three-digit form. For language codes use iso-639, and for country codes use iso-3166.
+Use this package when you need to validate, store or convert ISO 15924 script codes, such as Latn for Latin or 215 for the same script as a number.
 
-## Laws
+Class: standard.
 
-- A code is valid only if it is one of the 274 codes in the package's table. Any other code, such as `Xxxx` or `001`, is refused.
-- The whole private-use range is in the table: `Qaaa` to `Qabx`, numbered `900` to `949` in order, so `Qaab` is `901`.
-- Letter codes are case-insensitive on input and always stored in title case, so `latn`, `LATN` and `lAtN` all give `Latn`.
-- Letter input must be ASCII. A character that only case-maps to an ASCII letter, such as the Kelvin sign, is refused.
-- A numeric code is exactly three ASCII digits and keeps its leading zeros, as in `050`.
-- Converting between the two forms never fails and round-trips for every code.
-- Both types encode as a single string, their stored form, and decoding validates the string the same way the initializer does.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-15924", branch: "main")`
+- `.product(name: "ISO 15924", package: "iso-15924")`
+
+## Products
+
+- `ISO 15924` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### ISO_15924
+
+- `ISO.15924` (enum)
+- `ISO.15924.Alpha4` (struct)
+- `ISO.15924.Alpha4.Error` (enum)
+- `ISO.15924.Error` (enum)
+- `ISO.15924.Numeric` (struct)
+- `ISO.15924.Numeric.Error` (enum)
