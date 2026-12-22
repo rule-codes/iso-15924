@@ -3,7 +3,7 @@ import Standard_Library_Extensions
 
 extension ISO.`15924` {
 
-    @frozen public struct Alpha4: Sendable, Equatable, Hashable {
+    @frozen public struct Alpha4: Equatable, Hashable {
 
         public let value: String
 

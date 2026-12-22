@@ -2,7 +2,7 @@ import Standard_Library_Extensions
 
 extension ISO.`15924` {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case invalidCodeLength(Int)
 
@@ -13,3 +13,5 @@ extension ISO.`15924` {
         case invalidNumericCode(String)
     }
 }
+
+extension ISO.`15924`.Error: Swift.Hashable {}
