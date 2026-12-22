@@ -124,6 +124,16 @@ extension `ISO15924 Tests` {
             }
 
             @Test
+            func `Conversion: every code of either kind has its counterpart`() {
+                for alpha4 in ISO.`15924`.Alpha4.allCases {
+                    #expect(ISO.`15924`.Alpha4(ISO.`15924`.Numeric(alpha4)) == alpha4)
+                }
+                for numeric in ISO.`15924`.Numeric.allCases {
+                    #expect(ISO.`15924`.Numeric(ISO.`15924`.Alpha4(numeric)) == numeric)
+                }
+            }
+
+            @Test
             func `CaseIterable: Alpha4 has all 274 codes`() {
                 #expect(ISO.`15924`.Alpha4.allCases.count == 274)
                 #expect(ISO.`15924`.Alpha4.allCases.contains(.Latn))

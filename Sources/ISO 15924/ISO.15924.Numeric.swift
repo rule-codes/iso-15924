@@ -62,7 +62,7 @@ extension ISO.`15924`.Numeric {
     public init(_ alpha4: ISO.`15924`.Alpha4) {
 
         guard let numeric = ISO.`15924`.alpha4ToNumeric[alpha4] else {
-            preconditionFailure("Every ISO 15924 alpha-4 code has a numeric code")
+            preconditionFailure()
         }
         self = numeric
     }
