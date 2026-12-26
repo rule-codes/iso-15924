@@ -8,21 +8,11 @@ extension ISO.`15924` {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
-            let normalized = String(value)
-
-            guard normalized.count == 3 else {
-                throw Numeric.Error.invalidCodeLength(normalized.count)
-            }
-
-            guard normalized.allSatisfy({ $0.ascii.isDigit }) else {
-                throw Numeric.Error.invalidCharacters(normalized)
-            }
-
-            guard Self.validCodes.contains(normalized) else {
-                throw Numeric.Error.invalidNumericCode(normalized)
-            }
-
-            self.value = normalized
+            self.value = try Self.validCodes.member(
+                value,
+                where: { $0.ascii.isDigit },
+                else: Error.init
+            )
         }
     }
 }

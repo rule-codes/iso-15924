@@ -8,26 +8,12 @@ extension ISO.`15924` {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
-
-            guard value.allSatisfy({ $0.isASCII }) else {
-                throw Alpha4.Error.invalidCharacters(String(value))
-            }
-
-            let normalized = String(value.prefix(1).uppercased() + value.dropFirst().lowercased())
-
-            guard normalized.count == 4 else {
-                throw Alpha4.Error.invalidCodeLength(normalized.count)
-            }
-
-            guard normalized.allSatisfy({ $0.ascii.isLetter }) else {
-                throw Alpha4.Error.invalidCharacters(normalized)
-            }
-
-            guard Self.validCodes.contains(normalized) else {
-                throw Alpha4.Error.invalidAlpha4Code(normalized)
-            }
-
-            self.value = normalized
+            self.value = try Self.validCodes.member(
+                value,
+                cased: { $0.lowercased().uppercased(.first) },
+                where: { $0.ascii.isLetter },
+                else: Error.init
+            )
         }
     }
 }
