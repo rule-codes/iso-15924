@@ -1,0 +1,37 @@
+[
+  {
+    "place": "Sources/ISO 15924/Generated/ISO.15924.ScriptCodes.swift precondition",
+    "digest": "e996f47f8b2aefd9-8b11ba52100f3480",
+    "claim": "safe",
+    "reason": "The keys are the values of alpha4ToNumeric, a literal in this file that gives each of its 274 scripts a number of its own, so no two keys are equal.",
+    "writer": 9663
+  },
+  {
+    "place": "Sources/ISO 15924/ISO.15924.Alpha4.swift init precondition",
+    "digest": "59045049390267a9-1660fe1ddca07ad9",
+    "claim": "safe",
+    "reason": "Every Numeric is a key of numericToAlpha4, so the lookup never gives nil: numericToAlpha4 is alpha4ToNumeric turned around, and that literal holds every number of Numeric.allCases as a value. A Numeric comes only from a static member, each of which is in allCases, from the table itself, or from init(_: some StringProtocol), which takes its value from validCodes, made of allCases; init(unchecked:) is internal and only the static members call it.",
+    "writer": 9663
+  },
+  {
+    "place": "Sources/ISO 15924/ISO.15924.Numeric.swift init precondition",
+    "digest": "5a84b5ce0111514c-3329678dbab83af6",
+    "claim": "safe",
+    "reason": "Every Alpha4 is a key of alpha4ToNumeric, so the lookup never gives nil: that literal holds every code of Alpha4.allCases as a key. An Alpha4 comes only from a static member, each of which is in allCases, from the table itself, or from init(_: some StringProtocol), which takes its value from validCodes, made of allCases; init(unchecked:) is internal and only the static members call it.",
+    "writer": 9663
+  },
+  {
+    "place": "Sources/ISO 15924/ISO.15924.Alpha4.swift ISO.`15924`.Alpha4.init unrun",
+    "digest": "0ad1a68f73fb5159",
+    "claim": "unreachable",
+    "reason": "Every Numeric is a key of numericToAlpha4, so the lookup never gives nil: numericToAlpha4 is alpha4ToNumeric turned around, and that literal holds every number of Numeric.allCases as a value. A Numeric comes only from a static member, each of which is in allCases, from the table itself, or from init(_: some StringProtocol), which takes its value from validCodes, made of allCases; init(unchecked:) is internal and only the static members call it. The subscript of a dictionary gives an optional, so the compiler asks for this branch.",
+    "writer": 9663
+  },
+  {
+    "place": "Sources/ISO 15924/ISO.15924.Numeric.swift ISO.`15924`.Numeric.init unrun",
+    "digest": "1b5265e7504a8ca8",
+    "claim": "unreachable",
+    "reason": "Every Alpha4 is a key of alpha4ToNumeric, so the lookup never gives nil: that literal holds every code of Alpha4.allCases as a key. An Alpha4 comes only from a static member, each of which is in allCases, from the table itself, or from init(_: some StringProtocol), which takes its value from validCodes, made of allCases; init(unchecked:) is internal and only the static members call it. The subscript of a dictionary gives an optional, so the compiler asks for this branch.",
+    "writer": 9663
+  }
+]
