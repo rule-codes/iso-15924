@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "ISO 15924", targets: ["ISO 15924"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
@@ -29,7 +29,7 @@ let package = Package(
         .target(
             name: "ISO 15924",
             dependencies: [
-                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO", package: "iso-publications"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "ASCII", package: "ascii"),
             ]
